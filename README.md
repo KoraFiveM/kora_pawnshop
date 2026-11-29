@@ -39,3 +39,13 @@ it does not start FiveM or write SQL.
     along with this program.  If not, see <https://www.gnu.org/licenses/>
 
 Full documentation: see [docs/](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_core`, `kora_sql`.
+3. Add `ensure kora_pawnshop` to your `server.cfg`.
+
+## Configuration
+
+Settings live in `shared/config.lua`. Debug output is off by default.
