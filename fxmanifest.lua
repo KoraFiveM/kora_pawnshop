@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+name 'kora_pawnshop'
 game 'gta5'
 lua54 'yes'
 author 'Kakarot'
@@ -8,6 +9,7 @@ version '1.0.0'
 dependency 'kora_lib'
 dependency 'kora_core'
 dependency 'kora_sql'
+dependency 'kora_target'
 
 shared_script {
     '@kora_lib/init.lua',
