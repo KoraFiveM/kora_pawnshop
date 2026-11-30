@@ -40,7 +40,7 @@ Settings live in `shared/config.lua`: `Config.PawnLocation`, `Config.BankMoney`,
 
 ## Tests
 
-Run `lua test/smoke/melting.lua` from this repository, with `kora_inventory` and `kora_lib` checked out alongside it. It uses the real inventory, pawnshop and list validation code with a controlled clock and host stubs; it does not start FiveM or write SQL.
+Run `lua .workspace/test/smoke/melting.lua` from this repository, with `kora_inventory` and `kora_lib` checked out alongside it. It uses the real inventory, pawnshop and list validation code with a controlled clock and host stubs; it does not start FiveM or write SQL.
 
 Full documentation: see [docs/](docs/index.md).
 

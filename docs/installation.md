@@ -125,5 +125,5 @@ ensure kora_pawnshop
 
 ## Testing
 
-- `lua test/smoke/melting.lua` (run from the repository root, with `kora_inventory` and `kora_lib` checked out alongside) exercises the melt and pickup flow against the real inventory code with a controlled clock and host stubs. It does not start FiveM or write SQL.
+- `lua .workspace/test/smoke/melting.lua` (run from the repository root, with `kora_inventory` and `kora_lib` checked out alongside) exercises the melt and pickup flow against the real inventory code with a controlled clock and host stubs. It does not start FiveM or write SQL.
 - `tests/checklist-economy.feature` contains manual QA scenarios for `kora_qa` (registered via `qa_feature` in `fxmanifest.lua`).
