@@ -66,7 +66,7 @@ RegisterNetEvent('qb-pawnshop:server:sellPawnItems', function(itemName, itemAmou
 
     local totalPrice = itemAmount * entry.price
 
-    if exports['qb-inventory']:RemoveItem(src, itemName, itemAmount, false, 'qb-pawnshop:server:sellPawnItems') then
+    if Kora.bridge.removeItem(src, itemName, itemAmount, false, 'qb-pawnshop:server:sellPawnItems') then
         exports.kora_core:addMoney(src, Config.BankMoney and 'bank' or 'cash', totalPrice, 'qb-pawnshop:server:sellPawnItems')
         notifyPlayer(src, 'success.sold', { value = itemAmount, value2 = itemData(itemName).label, value3 = totalPrice }, 'success')
         TriggerClientEvent('qb-inventory:client:ItemBox', src, itemData(itemName), 'remove')
@@ -124,7 +124,7 @@ RegisterNetEvent('qb-pawnshop:server:meltItemRemove', function(itemName, itemAmo
     -- Reserve before the inventory export can yield; only consumed inputs get a receipt.
     state.busy = true
     local ok, removed = pcall(function()
-        return exports['qb-inventory']:RemoveItem(src, itemName, itemAmount, false, 'qb-pawnshop:server:meltItemRemove')
+        return Kora.bridge.removeItem(src, itemName, itemAmount, false, 'qb-pawnshop:server:meltItemRemove')
     end)
     if not ok then state.busy = false; error(removed, 0) end
     if not currentMelt(src, state) then state.busy = false; return end
@@ -163,7 +163,7 @@ RegisterNetEvent('qb-pawnshop:server:pickupMelted', function(batches)
             for _, reward in ipairs(batch.rewards) do
                 if not reward.delivered then
                     local ok, added = pcall(function()
-                        return exports['qb-inventory']:AddItem(src, reward.item, reward.amount, false, false, 'qb-pawnshop:server:pickupMelted')
+                        return Kora.bridge.addItem(src, reward.item, reward.amount, false, false, 'qb-pawnshop:server:pickupMelted')
                     end)
                     if not ok then
                         state.busy = false
