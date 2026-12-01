@@ -53,8 +53,6 @@ Kora Pawnshop lets a player sell a fixed list of valuables for cash or bank mone
        'locales/*.json',
    }
 
-   -- kora_qa: Gherkin test scenarios (converted legacy tests), see [kora]/kora_qa/README.md
-   qa_feature 'tests/*.feature'
    ```
 
 5. **Set up pawn locations, hours and item lists** — Everything is configured in `shared/config.lua` — no database table is created by this resource. See the Configuration section below for each option's real default.
@@ -126,4 +124,3 @@ ensure kora_pawnshop
 ## Testing
 
 - `lua .workspace/test/smoke/melting.lua` (run from the repository root, with `kora_inventory` and `kora_lib` checked out alongside) exercises the melt and pickup flow against the real inventory code with a controlled clock and host stubs. It does not start FiveM or write SQL.
-- `tests/checklist-economy.feature` contains manual QA scenarios for `kora_qa` (registered via `qa_feature` in `fxmanifest.lua`).
