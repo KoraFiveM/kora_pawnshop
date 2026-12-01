@@ -1,6 +1,6 @@
 # kora_pawnshop agent guide
 
-`kora_pawnshop` is a Kora pawn shop resource: players sell configured valuables and melt jewellery into materials through a `kora_lib` NUI app opened via `kora_target`. Layout: `fxmanifest.lua`, `shared/config.lua` (config and lookup helpers), `client/client.lua` (app, blip, target zone, melt timer), `server/server.lua` (sell/melt/pickup authority and exploit bans), `locales/en.json`, `.workspace/test/smoke/` (offline Lua regression) and `.workspace/qa/` (kora_qa feature files).
+`kora_pawnshop` is a Kora pawn shop resource: players sell configured valuables and melt jewellery into materials through a `kora_lib` NUI app opened via `kora_target`. Layout: `fxmanifest.lua`, `shared/config.lua` (config and lookup helpers), `client/client.lua` (app, blip, target zone, melt timer), `server/server.lua` (sell/melt/pickup authority and exploit bans), `locales/en.json`, `.workspace/test/smoke/` (offline Lua regression) and `.workspace/qa/` (kora_qa feature files). Release notes live in `.workspace/patchnotes.md` and `.workspace/CHANGELOG.md`; the version check is `server/kora_versioncheck.lua`.
 
 ## Documentation
 
