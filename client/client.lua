@@ -15,12 +15,16 @@ local inited = nil
 
 local function splitItemId(id)
     local sep = id and id:find(':', 1, true)
-    if not sep then return nil, nil end
+    if not sep then
+        return nil, nil
+    end
     return id:sub(1, sep - 1), id:sub(sep + 1)
 end
 
 local function eligibleItems(configList)
-    if not inited then return {} end
+    if not inited then
+        return {}
+    end
     local playerItems = exports.kora_core:getPlayerData({ 'items' }) or {}
     local items = {}
     for _, invItem in pairs(playerItems) do
@@ -55,7 +59,15 @@ local function buildItemListing(configList, opts)
                 label = opts.actionLabel,
                 submitLabel = opts.actionLabel,
                 fields = {
-                    { id = 'amount', label = 'Max Amount ' .. item.amount, type = 'number', min = 1, max = item.amount, default = 1, required = true },
+                    {
+                        id = 'amount',
+                        label = 'Max Amount ' .. item.amount,
+                        type = 'number',
+                        min = 1,
+                        max = item.amount,
+                        default = 1,
+                        required = true,
+                    },
                 },
             },
         }
@@ -68,7 +80,9 @@ local function buildSellItems()
         prefix = 'sell:',
         actionId = sellAction,
         actionLabel = Kora.lang('ui.sell'),
-        description = function(_, item) return 'Selling Price $' .. item.entry.price end,
+        description = function(_, item)
+            return 'Selling Price $' .. item.entry.price
+        end,
     })
 end
 
@@ -77,7 +91,9 @@ local function buildMeltItems()
         prefix = 'melt:',
         actionId = meltAction,
         actionLabel = Kora.lang('ui.melt'),
-        description = function(label) return 'Melt ' .. label end,
+        description = function(label)
+            return 'Melt ' .. label
+        end,
     })
 end
 
@@ -108,7 +124,11 @@ local function buildNavigation()
     if canTake then
         local pickupItems = {}
         for index, batch in ipairs(meltedItem) do
-            pickupItems[#pickupItems + 1] = { id = 'melted:' .. batch.name .. ':' .. index, label = itemData(batch.name).label, badge = batch.amount }
+            pickupItems[#pickupItems + 1] = {
+                id = 'melted:' .. batch.name .. ':' .. index,
+                label = itemData(batch.name).label,
+                badge = batch.amount,
+            }
         end
 
         nav[#nav + 1] = {
@@ -117,7 +137,9 @@ local function buildNavigation()
             icon = 'PackageCheck',
             content = {
                 title = 'Pickup Melted Items',
-                actions = { { id = pickupAction, label = 'Pickup Melted Items', confirm = 'Collect your melted items?' } },
+                actions = {
+                    { id = pickupAction, label = 'Pickup Melted Items', confirm = 'Collect your melted items?' },
+                },
                 blocks = { { type = 'list', id = 'melted', items = pickupItems } },
             },
         }
@@ -168,16 +190,24 @@ Kora.nui.registerApp({
 -- Open from TimeOpen:00 until TimeClosed:00 on the in-game clock (the closing hour itself
 -- is closed). TimeOpen > TimeClosed means overnight hours, e.g. 20 -> 4.
 local function isOpen()
-    if not Config.UseTimes then return true end
+    if not Config.UseTimes then
+        return true
+    end
     local hour = GetClockHours()
     local open, close = Config.TimeOpen, Config.TimeClosed
-    if open == close then return true end
-    if open < close then return hour >= open and hour < close end
+    if open == close then
+        return true
+    end
+    if open < close then
+        return hour >= open and hour < close
+    end
     return hour >= open or hour < close
 end
 
 local function openPawnShop()
-    if Kora.nui.isAppOpen(appId) then return end
+    if Kora.nui.isAppOpen(appId) then
+        return
+    end
     if not isOpen() then
         Kora.notify.send({
             title = Kora.lang('info.title'),
@@ -212,9 +242,9 @@ CreateThread(function()
                 {
                     label = 'Pawn Store',
                     icon = 'Store',
-                    onSelect = openPawnShop
-                }
-            }
+                    onSelect = openPawnShop,
+                },
+            },
         })
     end
 end)
@@ -222,7 +252,9 @@ end)
 RegisterNetEvent('qb-pawnshop:client:refreshApp', refreshApp)
 
 RegisterNetEvent('qb-pawnshop:client:startMelting', function(itemName, meltingAmount, meltSeconds)
-    if isMelting then return end
+    if isMelting then
+        return
+    end
     isMelting = true
     meltVersion = meltVersion + 1
     local version = meltVersion
@@ -230,15 +262,23 @@ RegisterNetEvent('qb-pawnshop:client:startMelting', function(itemName, meltingAm
 
     CreateThread(function()
         while isMelting and meltVersion == version do
-            if meltSeconds > 0 then Wait(1000) end
-            if not isMelting or meltVersion ~= version or not LocalPlayer.state.isLoggedIn then return end
+            if meltSeconds > 0 then
+                Wait(1000)
+            end
+            if not isMelting or meltVersion ~= version or not LocalPlayer.state.isLoggedIn then
+                return
+            end
             meltSeconds = meltSeconds - 1
             if meltSeconds <= 0 then
                 canTake = true
                 isMelting = false
                 meltedItem[#meltedItem + 1] = { name = itemName, amount = meltingAmount }
                 refreshApp()
-                Kora.notify.send({ title = 'Pawn Store', message = 'We finished melting your items. You can come pick them up at any time.', type = 'success' })
+                Kora.notify.send({
+                    title = 'Pawn Store',
+                    message = 'We finished melting your items. You can come pick them up at any time.',
+                    type = 'success',
+                })
             end
         end
     end)
